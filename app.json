@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Reading Tracker",
+    "slug": "readingtracker",
+    "scheme": "readingtracker",
+    "version": "1.0.0",
+    "userInterfaceStyle": "light",
+    "ios": {"bundleIdentifier": "com.readingtracker.app"},
+    "android": {"package": "com.readingtracker.app"},
+    "web": {"bundler": "metro"}
+  }
+}
