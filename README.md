@@ -17,12 +17,13 @@ For a phone, run `npm start` and open the project in a compatible Expo Go client
 
 In the Supabase project, open **Connect** and copy the project URL and publishable key. Copy `.env.example` to `.env.local`, set both values, then restart Expo. These values identify the project for the app. Keep project admin credentials and service role keys out of Expo, source control, and chat.
 
-For continued maintenance, authorize the project in the Supabase connector for the Codex session, or sign in to the Supabase CLI on a trusted machine with project access. Keep future database changes in `supabase/migrations` so each change can be reviewed and applied in order. For this project, deploy from the repository root.
+## Deploy database changes
 
-```sh
-supabase login
-supabase link --project-ref yaednlzclfopnocmtilk
-supabase db push
-```
+Commit database changes as SQL migrations in `supabase/migrations` and open a pull request. When the changes land on `main`, the **Deploy Supabase migrations** workflow applies pending migrations to project `yaednlzclfopnocmtilk`. You can also rerun deployment from **Actions** by selecting the workflow and running it on `main`.
+
+Before the first deployment, add these repository secrets in GitHub under **Settings → Secrets and variables → Actions**.
+
+- `SUPABASE_ACCESS_TOKEN` holds a Supabase personal access token for an account with access to the project.
+- `SUPABASE_DB_PASSWORD` holds that project's database password.
 
 After deployment, create an account in the app, confirm your email if required, and sign in. Add a book, then sign in on another device and check that the same book appears.
